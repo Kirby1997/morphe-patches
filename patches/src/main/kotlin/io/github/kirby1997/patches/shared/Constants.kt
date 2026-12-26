@@ -37,6 +37,18 @@ object Constants {
         packageName = "com.meetup",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xED1C40,
+        targets = listOf(
+            AppTarget(version = "2026.12.22.3159"),
+            AppTarget(version = "2026.04.10.2881"),
+        ),
+    )
+
+    // For patches that are not carried forward to newer Meetup releases.
+    val MEETUP_2026_04 = Compatibility(
+        name = "Meetup",
+        packageName = "com.meetup",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xED1C40,
         targets = listOf(AppTarget(version = "2026.04.10.2881")),
     )
 
@@ -45,7 +57,10 @@ object Constants {
         packageName = "uk.gov.metoffice.weather.android",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x005E9E,
-        targets = listOf(AppTarget(version = "3.40.0")),
+        targets = listOf(
+            AppTarget(version = "3.86.0"),
+            AppTarget(version = "3.40.0"),
+        ),
     )
 
     val TINDER = Compatibility(

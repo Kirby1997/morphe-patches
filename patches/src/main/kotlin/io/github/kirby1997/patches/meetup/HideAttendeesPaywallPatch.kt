@@ -1,16 +1,18 @@
 package io.github.kirby1997.patches.meetup
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import io.github.kirby1997.patches.shared.Constants
 
 // Two attendee-adjacent upsell panels non-subscribers see:
 //   1. EventInsightsComponent — "Learn more about attendees / Unlock full details"
-//      teaser on the event page (Log/f;->d).
+//      teaser on the event page.
 //   2. AttendeeListMemberPlusUpsell — "Learn more about who will be there. Try for
-//      free." banner on the Attendees list (Lcom/meetup/shared/attendees/q;->e).
+//      free." banner on the Attendees list.
 // Returning at offset 0 skips startRestartGroup — Compose renders nothing.
 
 object EventInsightsComponentFingerprint : Fingerprint(
@@ -19,15 +21,15 @@ object EventInsightsComponentFingerprint : Fingerprint(
     parameters = listOf(
         "Ljava/lang/String;",
         "I",
-        "Lln/a;",
-        "Lln/a;",
-        "Llh/b;",
-        "Log/h;",
+        "L", // obfuscated, renamed every release
+        "L",
+        "L",
+        "L",
         "Landroidx/compose/runtime/Composer;",
         "I",
     ),
-    definingClass = "Log/f;",
-    name = "d",
+    // Compose keeps this trace name through obfuscation; the line number after it drifts.
+    filters = listOf(string("com.meetup.shared.insights.EventInsightsComponent (", StringComparisonType.STARTS_WITH)),
 )
 
 object AttendeeListUpsellFingerprint : Fingerprint(
@@ -35,12 +37,12 @@ object AttendeeListUpsellFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(
         "Z",
-        "Lln/k;",
+        "L",
         "Landroidx/compose/runtime/Composer;",
         "I",
     ),
-    definingClass = "Lcom/meetup/shared/attendees/q;",
-    name = "e",
+    // Compose keeps this trace name through obfuscation; the line number after it drifts.
+    filters = listOf(string("com.meetup.shared.attendees.AttendeeListMemberPlusUpsell (", StringComparisonType.STARTS_WITH)),
 )
 
 @Suppress("unused")

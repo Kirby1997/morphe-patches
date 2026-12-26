@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.8.0
+
+### Meetup (2026.12.22.3159)
+
+- Ported the paywall-popup, trial-panel, attendees-panel and Rokt patches. 2026.04.10.2881 still works.
+- The trial and attendees panels are now matched by their Compose trace names instead of obfuscated
+  class names, so they should survive most app updates.
+- "Unblur profile content" is not carried forward and stays on 2026.04.10.2881.
+
+### Met Office (3.86.0)
+
+- Added support for 3.86.0 to "Remove ads" and "Hide ad containers". 3.40.0 still works.
+
+### Twitter / X
+
+- Removed "Hide GIF replies from media tab": current X only lists the user's own media there.
+
 ## 1.7.9
 
 ### Twitter / X

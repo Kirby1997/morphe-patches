@@ -73,8 +73,8 @@ The X patches are meant to be applied alongside [Piko](https://github.com/crimer
 
 **🎯 Supported versions:**
 
-| 2026.04.10.2881 |
-| :---: |
+| 2026.12.22.3159 | 2026.04.10.2881 |
+| :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -98,8 +98,8 @@ The X patches are meant to be applied alongside [Piko](https://github.com/crimer
 
 **🎯 Supported versions:**
 
-| 3.40.0 |
-| :---: |
+| 3.86.0 | 3.40.0 |
+| :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -150,7 +150,6 @@ The X patches are meant to be applied alongside [Piko](https://github.com/crimer
 |----------|----------------|-----------|
 | [Bypass PairIP integrity](#bypass-pairip-integrity) | Severs PairIP's startup path (attachBaseContext short-circuits to super; verifyIntegrity and StartupLauncher.launch no-op) so a re-signed APK does not hit the libpairipcore SIGSEGV. Does not defeat server-side Play Integrity login attestation. *(Off by default.)* *(12.4.1-release.0 only.)* |  |
 | [Bypass version deprecation notice](#bypass-version-deprecation-notice) | Reports a newer app version to X, so the server stops serving the full-screen "This app is out of date" gate that cannot be dismissed. Rewrites the hardcoded version constant in the X-Twitter-Client-Version header, the User-Agent, and the app-config version getters. *(12.7.1-release.0 only.)* | • spoofedVersion |
-| [Hide GIF replies from media tab](#hide-gif-replies-from-media-tab) | Removes replies whose attached media is an animated GIF from the profile Media tab, so reaction-GIF replies don't crowd out the account's own photos and videos. *(12.7.1-release.0 only.)* |  |
 | [Remove promoted timeline items](#remove-promoted-timeline-items) | Drops promoted (ad / "Sponsored") posts, event summaries, and trends from every timeline before they are rendered. RE artifact for X 12.4.1, which is native-PairIP-wrapped and not sideload-patchable unrooted — default-off. *(12.4.1-release.0 only.)* |  |
 | [Show age-restricted and sensitive media](#show-age-restricted-and-sensitive-media) | Drops the media-visibility results X attaches to covered posts, so neither the age-restricted "verify your age" cover nor the ordinary sensitive-media cover is ever built and the media renders directly. Complements Piko's "Show sensitive media", which handles the older sensitive-media warning but not the age-verification variant. *(12.7.1-release.0 only.)* |  |
 | [Show media tab for sensitive profiles](#show-media-tab-for-sensitive-profiles) | Rebuilds the profile Media tab from the account's posts and replies, keeping only their own posts with media. X returns an empty media timeline for accounts it flags as sensitive ("@user hasn't posted media"), even though the same posts load on the Posts and Replies tabs. Applies to every profile's Media tab, not only flagged ones. *(12.7.1-release.0 only.)* |  |

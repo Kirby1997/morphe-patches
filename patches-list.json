@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.9",
+  "version": "1.8.0",
   "patches": [
     {
       "name": "Allow user certificates (MITM)",
@@ -399,6 +399,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -424,6 +431,13 @@
           "appIconColor": "#ED1C40",
           "signatures": null,
           "targets": [
+            {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "2026.04.10.2881",
               "versionCodes": null,
@@ -537,6 +551,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -640,6 +661,13 @@
           "appIconColor": "#ED1C40",
           "signatures": null,
           "targets": [
+            {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "2026.04.10.2881",
               "versionCodes": null,
@@ -797,6 +825,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -927,6 +962,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -979,6 +1021,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -1005,33 +1054,14 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2026.04.10.2881",
+              "version": "2026.12.22.3159",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide GIF replies from media tab",
-      "description": "Removes replies whose attached media is an animated GIF from the profile Media tab, so reaction-GIF replies don't crowd out the account's own photos and videos.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.twitter.android",
-          "name": "X",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#000000",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "12.7.1-release.0",
+              "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1056,6 +1086,13 @@
           "appIconColor": "#005E9E",
           "signatures": null,
           "targets": [
+            {
+              "version": "3.86.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "3.40.0",
               "versionCodes": null,
@@ -1083,6 +1120,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "2026.04.10.2881",
               "versionCodes": null,
               "isExperimental": false,
@@ -1108,6 +1152,13 @@
           "appIconColor": "#ED1C40",
           "signatures": null,
           "targets": [
+            {
+              "version": "2026.12.22.3159",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "2026.04.10.2881",
               "versionCodes": null,
@@ -1144,6 +1195,13 @@
           "appIconColor": "#005E9E",
           "signatures": null,
           "targets": [
+            {
+              "version": "3.86.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "3.40.0",
               "versionCodes": null,

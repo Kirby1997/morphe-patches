@@ -122,17 +122,3 @@ val showMediaTabForSensitiveProfilesPatch = bytecodePatch(
         TimelineResponseWriterFingerprint.method.addInstructions(0, filterCall("onProfileMediaResponse"))
     }
 }
-
-@Suppress("unused")
-val hideMediaTabGifRepliesPatch = bytecodePatch(
-    name = "Hide GIF replies from media tab",
-    description = "Removes replies whose attached media is an animated GIF from the profile " +
-        "Media tab, so reaction-GIF replies don't crowd out the account's own photos and videos.",
-) {
-    compatibleWith(Constants.TWITTER_12_7_1)
-    extendWith("extensions/extension.mpe")
-
-    execute {
-        TimelineResponseWriterFingerprint.method.addInstructions(0, filterCall("hideGifReplies"))
-    }
-}

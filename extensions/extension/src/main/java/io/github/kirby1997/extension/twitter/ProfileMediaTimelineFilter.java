@@ -59,8 +59,8 @@ import java.util.Set;
  * instructions  n.a: List&lt;a2&gt; (AddEntries)   o.c: List&lt;n2&gt; (AddToModule)   h.a: a2 (PinEntry)
  * a2 entries    v4.j: r4 (tweet item, r4.a = tweet id)   t2.e: List&lt;n2&gt; (module items)
  * core.b        b: l1 author (l1.a = id)   f: core.d
- * core.d        o: long in_reply_to_status_id   k: h1 text entities
- * h1.f: j1      j1.g: c0 media list    c0.a (from s): List&lt;b0&gt;    b0.p: b0$d media type enum
+ * core.d        k: h1 text entities
+ * h1.f: j1      j1.g: c0 media list    c0.a (from s): List&lt;b0&gt;
  * </pre>
  */
 @SuppressWarnings("unused")
@@ -72,9 +72,6 @@ public final class ProfileMediaTimelineFilter {
     private static final String PIN_ENTRY = "com.twitter.model.timeline.urt.instructions.h";
     private static final String TWEET_ENTRY = "com.twitter.model.timeline.urt.v4";
     private static final String MODULE_ENTRY = "com.twitter.model.timeline.urt.t2";
-
-    private static final int KEEP_OWN_MEDIA = 1;
-    private static final int HIDE_GIF_REPLIES = 2;
 
     /** Operation the Media tab falls back to once its {@code media_timeline_v2} came back empty. */
     private static final String REPLIES_OPERATION = "user_with_profile_tweets_and_replies_query_v2";
@@ -118,28 +115,13 @@ public final class ProfileMediaTimelineFilter {
 
             long ownerId = ((Number) get(timelineKey, "c")).longValue();
             if (repliesFallbackOwners.contains(ownerId)) {
-                filter(response, KEEP_OWN_MEDIA);
+                keepOwnMedia(response);
             } else if (!hasAnyPosts(response)) {
                 repliesFallbackOwners.add(ownerId);
             }
         } catch (Throwable ignored) {
             // Unexpected shape: leave the response as the server sent it.
         }
-    }
-
-    /**
-     * Drops replies whose media is an animated GIF. Only acts on owners served from the
-     * posts-and-replies fallback — the server's media timeline carries no reply GIFs to remove.
-     */
-    public static void hideGifReplies(Object response) {
-        try {
-            Object timelineKey = get(get(response, "c"), "b");
-            if (((Number) get(timelineKey, "a")).intValue() != PROFILE_MEDIA_TIMELINE) return;
-            if (!repliesFallbackOwners.contains(((Number) get(timelineKey, "c")).longValue())) return;
-        } catch (Throwable ignored) {
-            return;
-        }
-        filter(response, HIDE_GIF_REPLIES);
     }
 
     /** True if any AddEntries/AddToModule instruction carries at least one tweet item. */
@@ -166,13 +148,12 @@ public final class ProfileMediaTimelineFilter {
         return false;
     }
 
-    private static void filter(Object response, int mode) {
+    private static void keepOwnMedia(Object response) {
         try {
             Object timelineKey = get(get(response, "c"), "b");
             if (((Number) get(timelineKey, "a")).intValue() != PROFILE_MEDIA_TIMELINE) return;
 
             Context context = new Context(
-                    mode,
                     ((Number) get(timelineKey, "c")).longValue(),
                     (Map<?, ?>) get(get(response, "a"), "a")
             );
@@ -263,12 +244,10 @@ public final class ProfileMediaTimelineFilter {
     }
 
     private static final class Context {
-        final int mode;
         final long ownerId;
         final Map<?, ?> tweets;
 
-        Context(int mode, long ownerId, Map<?, ?> tweets) {
-            this.mode = mode;
+        Context(long ownerId, Map<?, ?> tweets) {
             this.ownerId = ownerId;
             this.tweets = tweets;
         }
@@ -297,19 +276,14 @@ public final class ProfileMediaTimelineFilter {
         boolean keepPost(Object tweetEntry) throws Exception {
             Object tweetId = get(get(tweetEntry, "j"), "a");
             Object tweet = tweetId == null ? null : tweets.get(tweetId);
-            if (tweet == null) return mode != KEEP_OWN_MEDIA;
+            if (tweet == null) return false;
 
             Object core = get(tweet, "f");
             List<?> media = media(core);
 
-            if (mode == KEEP_OWN_MEDIA) {
-                long authorId = ((Number) get(get(tweet, "b"), "a")).longValue();
-                // Reposts carry the original author here, so they fall out with other people's posts.
-                return authorId == ownerId && !media.isEmpty();
-            }
-
-            boolean isReply = ((Number) get(core, "o")).longValue() != 0;
-            return !(isReply && hasGif(media));
+            long authorId = ((Number) get(get(tweet, "b"), "a")).longValue();
+            // Reposts carry the original author here, so they fall out with other people's posts.
+            return authorId == ownerId && !media.isEmpty();
         }
     }
 
@@ -318,14 +292,6 @@ public final class ProfileMediaTimelineFilter {
         Object mediaList = entities == null ? null : get(entities, "g");
         Object list = mediaList == null ? null : get(mediaList, "a");
         return list instanceof List ? (List<?>) list : Collections.emptyList();
-    }
-
-    private static boolean hasGif(List<?> media) throws Exception {
-        for (Object item : media) {
-            Object type = get(item, "p");
-            if (type instanceof Enum && "ANIMATED_GIF".equals(((Enum<?>) type).name())) return true;
-        }
-        return false;
     }
 
     private static Object get(Object target, String name) throws Exception {

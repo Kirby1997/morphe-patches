@@ -1,9 +1,11 @@
 package io.github.kirby1997.patches.meetup
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import io.github.kirby1997.patches.shared.Constants
 
@@ -135,8 +137,8 @@ object ProfilePaywallLauncherFingerprint : Fingerprint(
         "Lcom/meetup/feature/profile/e;",
         "Lcom/meetup/shared/meetupplus/MeetupPlusPaywallType;",
         "Lcom/meetup/library/tracking/data/conversion/OriginType;",
-        "Lcom/meetup/shared/groupstart/z;",
-        "Lln/a;",
+        "L", // obfuscated, renamed every release
+        "L",
         "I",
     ),
     definingClass = "Lcom/meetup/feature/profile/e;",
@@ -171,10 +173,10 @@ object MeetupPlusTrialBannerFingerprint : Fingerprint(
         "I",
         "Landroidx/compose/runtime/Composer;",
         "Landroidx/compose/ui/Modifier;",
-        "Lln/a;",
+        "L",
     ),
-    definingClass = "Lcom/meetup/feature/home/composables/x0;",
-    name = "d",
+    // Compose keeps this trace name through obfuscation; the line number after it drifts.
+    filters = listOf(string("com.meetup.feature.home.composables.MeetupPlusTrialBanner (", StringComparisonType.STARTS_WITH)),
 )
 
 @Suppress("unused")

@@ -69,7 +69,7 @@ val unblurProfilePatch = bytecodePatch(
     name = "Unblur profile content",
     description = "Disables the Compose blur overlay Meetup applies to gated profile fields, group lists, and member rows so the underlying data is visible.",
 ) {
-    compatibleWith(Constants.MEETUP)
+    compatibleWith(Constants.MEETUP_2026_04)
 
     execute {
         // Each overload takes the source Modifier as p0 and returns a Modifier.
